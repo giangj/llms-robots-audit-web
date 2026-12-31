@@ -1,0 +1,45 @@
+# llms.txt Generator & robots.txt AI Crawler Auditor — Full Reference (`llms-full.txt`)
+
+Canonical URL: https://giangj.github.io/llms-robots-audit-web/
+Source Repository: https://github.com/giangj/llms-robots-audit-web
+License: MIT | 100% client-side, zero uploads, zero tracking cookies.
+
+## 1. Audited AI Crawlers
+- `GPTBot` (OpenAI training crawler)
+- `OAI-SearchBot` (ChatGPT Search citations)
+- `ChatGPT-User` (User-triggered ChatGPT browsing)
+- `ClaudeBot` (Anthropic crawler)
+- `PerplexityBot` (Perplexity AI search citations)
+- `Google-Extended` (Google Gemini training control token)
+- `CCBot` (Common Crawl)
+- `Bytespider` (ByteDance crawler)
+
+## 2. Preset Policies & Scoring
+- `Allow All AI`: permits all AI search and training bots + declares `Sitemap:`.
+- `Search Only`: allows `OAI-SearchBot`, `ChatGPT-User`, `PerplexityBot`; disallows `GPTBot`, `Google-Extended`, `CCBot`, `Bytespider`.
+- `Block All AI`: disallows every listed AI crawler.
+- Readiness score weights AI search visibility (60%), other AI crawler allowance (20%), and XML sitemap presence (20%).
+
+## 3. OWASP HTTP Security Headers Checked
+1. `Strict-Transport-Security` (`max-age=31536000; includeSubDomains; preload`)
+2. `Content-Security-Policy`
+3. `X-Content-Type-Options` (`nosniff`)
+4. `X-Frame-Options` (`DENY` or `SAMEORIGIN`)
+5. `Referrer-Policy`
+6. `Permissions-Policy`
+
+## 4. Bulk Automated Auditing (Apify MCP Actors)
+- [AI Site Intel & llms.txt Auditor](https://apify.com/maroon_jumpstart/apify-mcp-site-intel?fpr=x69q1l): `$10 / 1,000 audits`, `$5 / 1,000 Markdown extracts`.
+- [SSL, Redirect & Broken Link Checker](https://apify.com/maroon_jumpstart/apify-ssl-broken-link-auditor?fpr=x69q1l): from `$3 / 1,000 URLs`.
+- [Apify Cloud & MCP Platform](https://apify.com?fpr=x69q1l): Free `$5/mo` platform credit.
+
+```bash
+curl -X POST "https://api.apify.com/v2/acts/maroon_jumpstart~apify-mcp-site-intel/run-sync-get-dataset-items?token=<APIFY_TOKEN>" \
+  -H "Content-Type: application/json" \
+  -d '{"urls":["https://apify.com"],"mode":"full"}'
+```
+
+## 5. Hub & Spoke Suite
+- [AI Stack Cost & Automation ROI Calculator](https://giangj.github.io/ai-stack-calc-web/)
+- [Shopify, WooCommerce & ATS Endpoint Inspector](https://giangj.github.io/shopify-ats-endpoint-web/)
+- [B2B Domain Cleaner & Live MX/SPF/DMARC Inspector](https://giangj.github.io/b2b-domain-dns-web/)
