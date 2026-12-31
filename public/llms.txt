@@ -1,0 +1,21 @@
+# llms.txt Generator & robots.txt AI Crawler Auditor
+
+> Free, 100% client-side AI SEO readiness toolkit to audit robots.txt AI crawler policies, generate llmstxt.org compliant llms.txt files, and grade HTTP security headers.
+
+## Modules
+- [robots.txt AI Crawler Auditor](https://giangj.github.io/llms-robots-audit-web/): Inspect rules for GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended, CCBot, and Bytespider with an AI-readiness score (0-100).
+- [llms.txt Generator](https://giangj.github.io/llms-robots-audit-web/): Build clean Markdown llms.txt files with 1-click copy and download.
+- [HTTP Security Headers Checker](https://giangj.github.io/llms-robots-audit-web/): Grade HSTS, CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, and Permissions-Policy.
+
+## Companion Apify MCP Actors (Zero-Charge-on-Error)
+- [AI Website Intelligence & llms.txt Auditor (MCP)](https://apify.com/maroon_jumpstart/apify-mcp-site-intel?fpr=x69q1l): Bulk AI-readiness scoring (0-100), robots.txt AI crawler policies, clean RAG Markdown & B2B signals ($10 / 1,000 audits).
+- [Bulk URL Status, SSL/TLS & Broken Link Checker (MCP)](https://apify.com/maroon_jumpstart/apify-ssl-broken-link-auditor?fpr=x69q1l): Status codes, redirect chains, TTFB, TLS expiry, security headers & 4xx/5xx audits ($3 / 1,000 URLs).
+- [Apify Cloud & MCP Platform](https://apify.com?fpr=x69q1l): Free $5/mo credit for serverless HTTP & MCP Actors.
+
+## Companion Free Developer Micro-Tools Suite
+- [AI Stack Cost & Automation ROI Calculator (Hub)](https://giangj.github.io/ai-stack-calc-web/)
+- [Shopify, WooCommerce & ATS Endpoint Inspector](https://giangj.github.io/shopify-ats-endpoint-web/)
+- [B2B Domain Cleaner & Live MX/SPF/DMARC Inspector](https://giangj.github.io/b2b-domain-dns-web/)
+
+## Source
+- [llms-robots-audit-web GitHub Repository](https://github.com/giangj/llms-robots-audit-web)
