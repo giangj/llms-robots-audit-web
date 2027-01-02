@@ -19,19 +19,31 @@ const SAMPLE_HEADERS = [
     'referrer-policy: strict-origin-when-cross-origin',
 ].join('\n');
 
-const CURL_SNIPPET = `curl -X POST "https://api.apify.com/v2/acts/maroon_jumpstart~apify-mcp-site-intel/run-sync-get-dataset-items?token=<APIFY_TOKEN>" \\
-  -H "Content-Type: application/json" \\
-  -d '{"urls":["https://apify.com"],"mode":"full"}'`;
+function buildCurlSnippet(isHeaders: boolean): string {
+    return isHeaders
+        ? `curl -X POST "https://api.apify.com/v2/acts/maroon_jumpstart~apify-ssl-broken-link-auditor/run-sync-get-dataset-items?token=<APIFY_TOKEN>" \\\n  -H "Content-Type: application/json" \\\n  -d '{"urls":["https://apify.com"],"checkSsl":true,"checkBrokenLinks":true}'`
+        : `curl -X POST "https://api.apify.com/v2/acts/maroon_jumpstart~apify-mcp-site-intel/run-sync-get-dataset-items?token=<APIFY_TOKEN>" \\\n  -H "Content-Type: application/json" \\\n  -d '{"urls":["https://apify.com"],"mode":"full"}'`;
+}
 
-const MCP_SNIPPET = JSON.stringify(
-    {
-        mcpServers: {
-            'ai-site-intel': { url: 'https://<your-actor-standby-url>/mcp' },
+function buildMcpSnippet(isHeaders: boolean): string {
+    const serverName = isHeaders ? 'ssl-broken-link-auditor' : 'ai-site-intel';
+    const actorId = isHeaders
+        ? 'maroon_jumpstart/apify-ssl-broken-link-auditor'
+        : 'maroon_jumpstart/apify-mcp-site-intel';
+    return JSON.stringify(
+        {
+            mcpServers: {
+                [serverName]: {
+                    type: 'streamable-http',
+                    url: `https://mcp.apify.com/?tools=${actorId}`,
+                    headers: { Authorization: 'Bearer <APIFY_TOKEN>' },
+                },
+            },
         },
-    },
-    null,
-    2,
-);
+        null,
+        2,
+    );
+}
 
 function downloadTextFile(filename: string, content: string) {
     const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
@@ -80,6 +92,14 @@ export function App() {
             setCopied(null);
         }
     }
+
+    const isHeadersTab = tab === 'headers';
+    const activeCurl = useMemo(() => buildCurlSnippet(isHeadersTab), [isHeadersTab]);
+    const activeMcp = useMemo(() => buildMcpSnippet(isHeadersTab), [isHeadersTab]);
+    const primaryCtaUrl = isHeadersTab
+        ? 'https://apify.com/maroon_jumpstart/apify-ssl-broken-link-auditor?fpr=x69q1l'
+        : 'https://apify.com/maroon_jumpstart/apify-mcp-site-intel?fpr=x69q1l';
+    const primaryCtaLabel = isHeadersTab ? 'Audit SSL & Broken Links on Apify' : 'Audit Bulk on Apify';
 
     const applyPreset = (preset: RobotsPreset) => {
         setRobotsRaw(generateRobotsTxt(preset, sitemapUrl));
@@ -315,8 +335,8 @@ export function App() {
                             Skip manual pasting. Run our live HTTP + MCP Actors to score AI-readiness, extract clean RAG Markdown, check TLS certificate expiry, and detect 4xx/5xx broken links at scale.
                         </p>
                     </div>
-                    <a className="btn-primary" href="https://apify.com/maroon_jumpstart/apify-mcp-site-intel?fpr=x69q1l" target="_blank" rel="sponsored noopener noreferrer">
-                        Audit Bulk on Apify &rarr;
+                    <a className="btn-primary" href={primaryCtaUrl} target="_blank" rel="sponsored noopener noreferrer">
+                        {primaryCtaLabel} &rarr;
                     </a>
                 </section>
 
@@ -325,20 +345,20 @@ export function App() {
                     <div className="snippet-block">
                         <div className="snippet-head">
                             <span>Apify REST API (cURL)</span>
-                            <button type="button" className="btn-secondary snippet-copy-btn" onClick={() => void copy('curl', CURL_SNIPPET)}>
+                            <button type="button" className="btn-secondary snippet-copy-btn" onClick={() => void copy('curl', activeCurl)}>
                                 {copied === 'curl' ? 'Copied!' : 'Copy cURL'}
                             </button>
                         </div>
-                        <pre className="snippet-pre">{CURL_SNIPPET}</pre>
+                        <pre className="snippet-pre">{activeCurl}</pre>
                     </div>
                     <div className="snippet-block">
                         <div className="snippet-head">
                             <span>Standby MCP Client Config</span>
-                            <button type="button" className="btn-secondary snippet-copy-btn" onClick={() => void copy('mcp', MCP_SNIPPET)}>
+                            <button type="button" className="btn-secondary snippet-copy-btn" onClick={() => void copy('mcp', activeMcp)}>
                                 {copied === 'mcp' ? 'Copied!' : 'Copy MCP JSON'}
                             </button>
                         </div>
-                        <pre className="snippet-pre">{MCP_SNIPPET}</pre>
+                        <pre className="snippet-pre">{activeMcp}</pre>
                     </div>
                 </details>
 
